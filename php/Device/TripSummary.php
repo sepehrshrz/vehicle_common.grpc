@@ -9,7 +9,7 @@ use Google\Protobuf\Internal\RepeatedField;
 use Google\Protobuf\Internal\GPBUtil;
 
 /**
- * One completed ACC trip (start/end times).
+ * One completed ACC trip (start/end times + distance).
  *
  * Generated from protobuf message <code>device.TripSummary</code>
  */
@@ -29,6 +29,12 @@ class TripSummary extends \Google\Protobuf\Internal\Message
      * Generated from protobuf field <code>uint32 t_end = 3;</code>
      */
     protected $t_end = 0;
+    /**
+     * meters moved (spacing-gated GPS path)
+     *
+     * Generated from protobuf field <code>uint32 distance_m = 4;</code>
+     */
+    protected $distance_m = 0;
 
     /**
      * Constructor.
@@ -40,6 +46,8 @@ class TripSummary extends \Google\Protobuf\Internal\Message
      *           "{device_id}:{acc_on_unix}"
      *     @type int $t_start
      *     @type int $t_end
+     *     @type int $distance_m
+     *           meters moved (spacing-gated GPS path)
      * }
      */
     public function __construct($data = NULL) {
@@ -113,6 +121,32 @@ class TripSummary extends \Google\Protobuf\Internal\Message
     {
         GPBUtil::checkUint32($var);
         $this->t_end = $var;
+
+        return $this;
+    }
+
+    /**
+     * meters moved (spacing-gated GPS path)
+     *
+     * Generated from protobuf field <code>uint32 distance_m = 4;</code>
+     * @return int
+     */
+    public function getDistanceM()
+    {
+        return $this->distance_m;
+    }
+
+    /**
+     * meters moved (spacing-gated GPS path)
+     *
+     * Generated from protobuf field <code>uint32 distance_m = 4;</code>
+     * @param int $var
+     * @return $this
+     */
+    public function setDistanceM($var)
+    {
+        GPBUtil::checkUint32($var);
+        $this->distance_m = $var;
 
         return $this;
     }

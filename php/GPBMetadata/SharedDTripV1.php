@@ -17,12 +17,14 @@ class SharedDTripV1
         \GPBMetadata\SharedDCommonV1::initOnce();
         $pool->internalAddGeneratedFile(
             '
-·
-shared_d_trip_v1.protodevice">
+Ë
+shared_d_trip_v1.protodevice"R
 TripSummary
 trip_id (	
 t_start (
-t_end ("u
+t_end (
+
+distance_m ("u
 TripSummaryList
 	device_id (	"
 trips (2.device.TripSummary+

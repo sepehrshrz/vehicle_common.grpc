@@ -6,11 +6,12 @@ option go_package = "github.com/sepehrshrz/vehicle_common.grpc/genproto/shared_d
 
 import "shared_d_common_v1.proto";
 
-// One completed ACC trip (start/end times).
+// One completed ACC trip (start/end times + distance).
 message TripSummary {
   string trip_id = 1;  // "{device_id}:{acc_on_unix}"
   uint32 t_start = 2;
   uint32 t_end   = 3;
+  uint32 distance_m = 4;  // meters moved (spacing-gated GPS path)
 }
 
 // Last N completed trips (uplink on ingest/telemetry/trips).
