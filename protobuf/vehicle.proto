@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package vehicle;
+
+option go_package = "github.com/sepehrshrz/vehicle_common.grpc/genproto/vehicle;vehicle";
+
+
+service VehicleService {
+  rpc VehicleByID (GetVehicleByIDReq) returns (GetVehicleByIDRes) {}
+}
+
+
+message GetVehicleByIDReq {
+  int64 vehicle_id = 1;
+}
+
+message GetVehicleByIDRes {
+  int64 id = 1;
+  // display name: the vehicle's own name, or its model's name when it has none
+  string name = 2;
+  string plate_number = 3;
+  string vin = 4;
+  string color = 5;
+  int64 year = 6;
+  int64 model_id = 7;
+  int64 type_id = 8;
+  // owner user, 0 when the vehicle has no owner
+  int64 user_id = 9;
+  // fleet (organization), 0 when the vehicle is not in a fleet
+  int64 fleet_id = 10;
+  // unix seconds
+  int64 created_at = 11;
+  int64 updated_at = 12;
+}
